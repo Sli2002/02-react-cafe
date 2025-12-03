@@ -38,7 +38,15 @@ function App() {
       <CafeInfo />
 
       <VoteOptions onVote={handleVote} onReset={onReset} canReset={canReset} />
-      {totalVotes > 0 ? <VoteStats votes={votes} /> : <Notification />}
+      {totalVotes > 0 ? (
+        <VoteStats
+          votes={votes}
+          totalVotes={totalVotes}
+          positiveRate={Math.round((votes.good / totalVotes) * 100)}
+        />
+      ) : (
+        <Notification />
+      )}
     </div>
   );
 }

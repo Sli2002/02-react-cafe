@@ -1,16 +1,12 @@
-import type { Votes } from "../../types/votes";
 import css from "./VoteStats.module.css";
-
+import type { Votes } from "../../types/votes";
 interface VoteStatsProps {
   votes: Votes;
+  totalVotes: number;
+  positiveRate: number;
 }
 
-function VoteStats({ votes }: VoteStatsProps) {
-  const total = votes.good + votes.neutral + votes.bad;
-
-  const positivePercentage =
-    total > 0 ? Math.round((votes.good / total) * 100) : 0;
-
+function VoteStats({ votes, totalVotes, positiveRate }: VoteStatsProps) {
   return (
     <div className={css.container}>
       <p className={css.stat}>
@@ -23,10 +19,10 @@ function VoteStats({ votes }: VoteStatsProps) {
         Bad: <strong>{votes.bad}</strong>
       </p>
       <p className={css.stat}>
-        Total: <strong>{total}</strong>
+        Total: <strong>{totalVotes}</strong>
       </p>
       <p className={css.stat}>
-        Positive: <strong>{positivePercentage}%</strong>
+        Positive: <strong>{positiveRate}%</strong>
       </p>
     </div>
   );
